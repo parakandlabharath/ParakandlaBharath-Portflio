@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { ArrowUpRight, Layers, Server, ShieldCheck, Sprout, Workflow } from 'lucide-react';
 import { ASSETS, PROFILE, PROJECTS, type ProjectItem } from '../data/portfolioData';
+import { LigatureMelt } from './ui/text-ligature-melt';
 import { usePrefersReducedMotion, useScrollProgress } from '../hooks/useScrollMotion';
 
 interface HeroWorkbenchProps {
@@ -62,9 +63,9 @@ export function HeroWorkbench({ onSelectProject }: HeroWorkbenchProps) {
         <div className="grid grid-cols-1 items-end gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-7 panel-fade-in">
             <h1 className="font-display text-[clamp(2.5rem,5.8vw,5.25rem)] font-bold leading-[1.03] tracking-[-0.035em] text-white [text-wrap:balance]">
-              Backend systems
+              <LigatureMelt text="Backend systems" className="text-inherit" />
               <br />
-              with clear craft
+              <LigatureMelt text="with clear craft" className="text-inherit" />
             </h1>
             <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-4">
               <a
