@@ -244,8 +244,7 @@ export function OrbitHero({
     return () => { cancelAnimationFrame(raf); path.remove(); };
   }, [ringSeconds]);
 
-  const sub = subtitle.split("
-");
+  const sub = subtitle.split(/\r?\n/);
   return (
     <section ref={root} className={"oh" + (className ? " " + className : "")}>
       <style>{FONTS + CSS}</style>
