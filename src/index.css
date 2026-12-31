@@ -268,3 +268,76 @@
     display: none;
   }
 }
+
+
+/* Portfolio-wide finishing layer: quieter surfaces, clearer focus, and responsive polish. */
+:root {
+  color-scheme: light;
+  scroll-padding-top: 5.5rem;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: rgba(255, 45, 70, 0.22);
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid #ff2d46;
+  outline-offset: 4px;
+}
+
+img,
+video {
+  max-width: 100%;
+}
+
+img {
+  display: block;
+}
+
+section[id] {
+  scroll-margin-top: 5.25rem;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a,
+  button {
+    transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+}
+
+@media (max-width: 640px) {
+  .reveal-item {
+    transform: translate3d(0, 14px, 0);
+  }
+
+  .about-portrait-frame::after {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
