@@ -1,197 +1,27 @@
-/**
- * @license
- * SPDX-License-Identifier: Apache-2.0
- */
+import { useState } from 'react';
+import { ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail, Menu, X, FileText, Code2, Layers3, Terminal, ExternalLink } from 'lucide-react';
 
-import { useEffect, useMemo, useState } from 'react';
-import { CommandPalette } from './components/CommandPalette';
-import { FloatingQuickBar } from './components/FloatingQuickBar';
-import { HeroWorkbench } from './components/HeroWorkbench';
-import { MilestonesAndContact } from './components/MilestonesAndContact';
-import { Navbar } from './components/Navbar';
-import { ProjectLightbox } from './components/ProjectLightbox';
-import { ProjectsSection } from './components/ProjectsSection';
-import { ResumeModal } from './components/ResumeModal';
-import { SkillsAndAbout } from './components/SkillsAndAbout';
-import {
-  PROFILE,
-  PROJECTS,
-  SKILL_GROUPS,
-  type ProjectItem,
-} from './data/portfolioData';
-import { useGitHubRepos } from './hooks/useGitHubStats';
-import type { CommandItem } from './utils/githubStats';
-import { getAdjacentProjectId } from './utils/portfolioLogic';
-
-export default function App() {
-  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
-  const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
-  const [resumeOpen, setResumeOpen] = useState(false);
-  const [commandOpen, setCommandOpen] = useState(false);
-  const githubRepos = useGitHubRepos();
-
-  useEffect(() => {
-    const handleGlobalKey = (event: KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
-        event.preventDefault();
-        setCommandOpen((prev) => !prev);
-      }
-    };
-    window.addEventListener('keydown', handleGlobalKey);
-    return () => window.removeEventListener('keydown', handleGlobalKey);
-  }, []);
-
-  const selectedProject: ProjectItem | null =
-    selectedProjectId
-      ? PROJECTS.find((p) => p.id === selectedProjectId) ?? null
-      : null;
-
-  const selectedRepoStats = selectedProject?.repoName
-    ? githubRepos[selectedProject.repoName.toLowerCase()]
-    : undefined;
-
-  const handleNavigateProject = (direction: -1 | 1) => {
-    if (!selectedProjectId) return;
-    const nextId = getAdjacentProjectId(PROJECTS, selectedProjectId, direction);
-    if (nextId) setSelectedProjectId(nextId);
-  };
-
-  const handleBrowseSkill = (skill: string) => {
-    setSelectedSkill(skill);
-    document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
-  };
-
-  const commandItems: CommandItem[] = useMemo(() => {
-    const scrollTo = (id: string) => {
-      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-    };
-
-    const actions: CommandItem[] = [
-      {
-        id: 'action-resume',
-        group: 'Actions',
-        title: 'Preview & Download Resume',
-        subtitle: 'Open in-page PDF viewer and recruiter quick scan',
-        keywords: ['cv', 'pdf', 'resume', 'download'],
-        onSelect: () => setResumeOpen(true),
-      },
-      {
-        id: 'action-email',
-        group: 'Actions',
-        title: 'Copy Email Address',
-        subtitle: PROFILE.email,
-        keywords: ['contact', 'mail', 'hire', 'recruiter'],
-        onSelect: () => {
-          navigator.clipboard?.writeText(PROFILE.email).catch(() => {});
-          scrollTo('contact');
-        },
-      },
-      {
-        id: 'action-github',
-        group: 'Actions',
-        title: 'Open GitHub Profile',
-        subtitle: 'github.com/parakandlabharath',
-        keywords: ['code', 'repos', 'source'],
-        onSelect: () => {
-          window.open(PROFILE.github, '_blank', 'noopener,noreferrer');
-        },
-      },
-      {
-        id: 'action-linkedin',
-        group: 'Actions',
-        title: 'Open LinkedIn Profile',
-        subtitle: 'Connect with Parakandla Bharath',
-        keywords: ['social', 'network', 'profile'],
-        onSelect: () => {
-          window.open(PROFILE.linkedin, '_blank', 'noopener,noreferrer');
-        },
-      },
-    ];
-
-    const sections: CommandItem[] = [
-      { id: 'sec-top', group: 'Sections', title: 'Top & Workbench', subtitle: 'Hero portrait and interactive architecture preview', keywords: ['hero', 'home'], onSelect: () => scrollTo('top') },
-      { id: 'sec-skills', group: 'Sections', title: 'Skills & Tech Stack', subtitle: 'Core languages, backend, frontend, and tools', keywords: ['stack', 'java', 'spring'], onSelect: () => scrollTo('skills') },
-      { id: 'sec-about', group: 'Sections', title: 'About Bharath', subtitle: 'Education, internship, and engineering focus', keywords: ['bio', 'education', 'internship'], onSelect: () => scrollTo('about') },
-      { id: 'sec-projects', group: 'Sections', title: 'Projects & Repositories', subtitle: 'Filterable grid of 13 repositories and case studies', keywords: ['work', 'portfolio', 'repos'], onSelect: () => scrollTo('projects') },
-      { id: 'sec-exp', group: 'Sections', title: 'Experience & Certifications', subtitle: 'IIIDT–Blackbucks internship, AWS, Zscaler, IBM', keywords: ['certifications', 'aws', 'milestones'], onSelect: () => scrollTo('experience') },
-      { id: 'sec-contact', group: 'Sections', title: 'Contact', subtitle: 'Send a direct email draft', keywords: ['email', 'message', 'hire'], onSelect: () => scrollTo('contact') },
-    ];
-
-    const projects: CommandItem[] = PROJECTS.map((project) => ({
-      id: `proj-${project.id}`,
-      group: 'Projects',
-      title: project.title,
-      subtitle: `${project.primaryLanguage} · ${project.category}`,
-      keywords: [project.subtitle, project.repoName ?? '', ...project.stack],
-      onSelect: () => setSelectedProjectId(project.id),
-    }));
-
-    const seenSkills = new Set<string>();
-    const skills: CommandItem[] = [];
-    for (const group of SKILL_GROUPS) {
-      for (const skill of group.items) {
-        if (seenSkills.has(skill)) continue;
-        seenSkills.add(skill);
-        skills.push({
-          id: `skill-${skill}`,
-          group: 'Skills',
-          title: skill,
-          subtitle: `Filter projects by ${skill} (${group.title})`,
-          keywords: [group.title, 'filter', 'stack'],
-          onSelect: () => handleBrowseSkill(skill),
-        });
-      }
-    }
-
-    return [...actions, ...sections, ...projects, ...skills];
-  }, []);
-
-  return (
-    <div className="min-h-screen bg-white text-[#0A0A0A] dark:bg-[#0A0C10] dark:text-white">
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-full focus:bg-[#2563EB] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
-      >
-        Skip to content
-      </a>
-
-      <Navbar
-        onOpenCommand={() => setCommandOpen(true)}
-        onOpenResume={() => setResumeOpen(true)}
-      />
-
-      <main id="main-content">
-        <HeroWorkbench onSelectProject={(p) => setSelectedProjectId(p.id)} />
-        <SkillsAndAbout
-          selectedSkill={selectedSkill}
-          onSelectSkill={setSelectedSkill}
-          onBrowseSkill={handleBrowseSkill}
-        />
-        <ProjectsSection
-          selectedSkill={selectedSkill}
-          githubRepos={githubRepos}
-          onClearSkill={() => setSelectedSkill(null)}
-          onSelectProject={(p) => setSelectedProjectId(p.id)}
-        />
-        <MilestonesAndContact onOpenResume={() => setResumeOpen(true)} />
-      </main>
-
-      <FloatingQuickBar onOpenResume={() => setResumeOpen(true)} />
-
-      <ProjectLightbox
-        project={selectedProject}
-        repoStats={selectedRepoStats}
-        onClose={() => setSelectedProjectId(null)}
-        onNavigate={handleNavigateProject}
-      />
-
-      <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
-
-      <CommandPalette
-        open={commandOpen}
-        items={commandItems}
-        onClose={() => setCommandOpen(false)}
-      />
-    </div>
-  );
+const projects = [
+  {n:'01',name:'Mana Suraksha',type:'Java · Spring Boot · Digital Safety',desc:'A digital-fraud awareness prototype for inspecting suspicious SMS text, website links and phone-number formats.',tags:['Java','Spring Boot','REST APIs'],url:'https://github.com/parakandlabharath/Mana-Suraksha',status:'Prototype'},
+  {n:'02',name:'PricePulse India',type:'Full-stack · Price & delivery tracking',desc:'A tracking application concept covering products, orders, shipment status and delivery updates.',tags:['React','TypeScript','APIs'],url:'https://github.com/parakandlabharath/Online-price-tracking',status:'Project'},
+  {n:'03',name:'Code Quest',type:'TypeScript · React · Express',desc:'A coding-practice playground with JavaScript challenges, interactive lessons, learner rewards and optional AI hints.',tags:['React','TypeScript','Node.js'],url:'https://github.com/parakandlabharath/Code-Quest',status:'Project'},
+  {n:'04',name:'Full-Stack Calculator',type:'Java · Spring · REST / JSON',desc:'A focused web calculator demonstrating browser-to-Spring calculation logic over REST/JSON endpoints.',tags:['Java','Spring','JavaScript'],url:'https://github.com/parakandlabharath',status:'Project'},
+];
+const skills=[['Languages','Java','JavaScript','C++'],['Backend','Core Java','Spring Boot','REST APIs','Node.js'],['Frontend','HTML','CSS','React','TypeScript'],['Data & Tools','SQL','MySQL','Git','GitHub']];
+const links={github:'https://github.com/parakandlabharath',linkedin:'https://linkedin.com/in/bharath-kumar-181316296/',email:'mailto:parakandlabharath@gmail.com',resume:'/resume.pdf'};
+export default function App(){
+ const [menu,setMenu]=useState(false);
+ const nav=[['About','about'],['Skills','skills'],['Work','work'],['Journey','journey'],['Contact','contact']];
+ return <div className="site-shell">
+  <header className="nav-wrap"><a className="brand" href="#top">PB<span>.</span></a><nav className={menu?'nav-links open':'nav-links'}>{nav.map(([t,id])=><a key={id} href={'#'+id} onClick={()=>setMenu(false)}>{t}</a>)}</nav><div className="nav-actions"><a className="nav-resume" href={links.resume} target="_blank" rel="noreferrer">Resume <ArrowUpRight size={15}/></a><button className="menu-btn" aria-label="Toggle navigation" onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button></div></header>
+  <main id="top">
+   <section className="hero section-pad"><div className="hero-copy"><div className="eyebrow"><span className="status-dot"/> OPEN TO ENTRY-LEVEL OPPORTUNITIES</div><p className="hero-kicker">JAVA BACKEND / FULL-STACK DEVELOPER</p><h1>Building useful<br/><em>things with code.</em></h1><p className="hero-intro">I'm <strong>Parakandla Bharath</strong>, a Computer Science graduate focused on Java, Spring Boot and building practical web applications.</p><div className="hero-ctas"><a className="btn-primary" href="#work">Explore my work <ArrowUpRight size={17}/></a><a className="btn-quiet" href={links.email}>Let's connect <ArrowUpRight size={16}/></a></div><div className="hero-social"><a href={links.github} target="_blank" rel="noreferrer"><Github size={17}/> GitHub</a><a href={links.linkedin} target="_blank" rel="noreferrer"><Linkedin size={17}/> LinkedIn</a><span>Hyderabad, India · IST</span></div></div><div className="hero-visual"><div className="portrait-frame"><img src="/bharath.jpg" alt="Portrait of Bharath" onError={e=>{e.currentTarget.style.display='none'}}/><div className="portrait-fallback">PB<span>.</span></div></div><div className="visual-note note-top"><span>01 / FOCUS</span><strong>Backend engineering</strong></div><div className="visual-note note-bottom"><span>02 / TOOLKIT</span><strong>Java · Spring · React</strong></div><div className="hero-orbit orbit-one"/><div className="hero-orbit orbit-two"/></div><a className="scroll-cue" href="#about"><span>SCROLL TO EXPLORE</span><ArrowDownRight size={17}/></a></section>
+   <section className="intro-band"><span>JAVA & OOP</span><i>✳</i><span>REST API DEVELOPMENT</span><i>✳</i><span>FULL-STACK APPLICATIONS</span><i>✳</i><span>CONTINUOUS LEARNING</span></section>
+   <section id="about" className="content-section section-pad"><div className="section-label">01 — ABOUT</div><div className="about-grid"><h2>Curious by nature.<br/><em>Practical by design.</em></h2><div className="about-copy"><p className="lead">I enjoy turning concepts into working applications and understanding how each part fits together.</p><p>My current focus is strengthening Core Java, object-oriented programming and backend development with Spring Boot and REST APIs. I also work with frontend technologies to understand the complete application flow.</p><p>I value readable code, steady practice, clear documentation and learning from feedback.</p><a className="text-link" href={links.resume} target="_blank" rel="noreferrer">View my résumé <ArrowUpRight size={16}/></a></div></div><div className="about-facts"><div><span>EDUCATION</span><strong>B.Tech, Computer Science</strong><small>K K R & K S R Institute of Technology and Sciences</small></div><div><span>GRADUATION</span><strong>2026</strong><small>CGPA 7.60</small></div><div><span>CAREER FOCUS</span><strong>Java Backend</strong><small>Open to full-stack roles too</small></div></div></section>
+   <section id="skills" className="content-section section-pad skills-section"><div className="section-label">02 — TOOLKIT</div><div className="section-heading"><h2>Technologies I <em>work with.</em></h2><p>A practical toolkit built through coursework, projects and continued practice.</p></div><div className="skill-grid">{skills.map(([title,...items],i)=><article className="skill-card" key={title}><div className="skill-index">0{i+1}</div><h3>{title}</h3><div className="skill-tags">{items.map(s=><span key={s}>{s}</span>)}</div></article>)}</div></section>
+   <section id="work" className="content-section section-pad work-section"><div className="section-label">03 — SELECTED WORK</div><div className="section-heading"><h2>Projects with a <em>purpose.</em></h2><p>A selection of applications and learning projects. Open a repository to explore its code and current state.</p></div><div className="project-list">{projects.map(p=><article className="project-row" key={p.n}><div className="project-number">{p.n}</div><div className="project-main"><div className="project-meta">{p.type} <span>· {p.status}</span></div><h3>{p.name}</h3><p>{p.desc}</p><div className="project-tags">{p.tags.map(t=><span key={t}>{t}</span>)}</div></div><a className="project-link" href={p.url} target="_blank" rel="noreferrer" aria-label={'View '+p.name+' repository'}><ArrowUpRight/></a></article>)}</div><div className="all-work"><a className="text-link" href={links.github} target="_blank" rel="noreferrer">More on GitHub <ExternalLink size={15}/></a></div></section>
+   <section id="journey" className="content-section section-pad journey-section"><div className="section-label">04 — JOURNEY</div><div className="section-heading"><h2>Learning is <em>the work.</em></h2><p>Education and early professional experience.</p></div><div className="timeline"><article><span className="timeline-date">MAY — JUL 2023</span><div><h3>Java Full-Stack Development Intern</h3><p className="timeline-org">IIIDT – Blackbucks</p><p>Internship in Java full-stack development.</p></div></article><article><span className="timeline-date">2022 — 2026</span><div><h3>B.Tech — Computer Science & Engineering</h3><p className="timeline-org">K K R & K S R Institute of Technology and Sciences</p><p>Graduated in 2026 · CGPA 7.60</p></div></article></div><div className="learning-note"><Code2 size={20}/><div><strong>Currently growing through practice</strong><p>Core Java, data structures and algorithms, Spring Boot, SQL and system design.</p></div></div></section>
+   <section id="contact" className="contact-section section-pad"><div className="section-label">05 — CONTACT</div><div className="contact-grid"><div><p className="hero-kicker">HAVE A ROLE OR PROJECT IN MIND?</p><h2>Let's build<br/><em>something useful.</em></h2><p className="contact-copy">I'm open to entry-level Java backend and full-stack opportunities. Feel free to reach out.</p></div><div className="contact-links"><a href={links.email}><span><Mail size={19}/> EMAIL</span><strong>parakandlabharath@gmail.com</strong><ArrowUpRight/></a><a href={links.linkedin} target="_blank" rel="noreferrer"><span><Linkedin size={19}/> LINKEDIN</span><strong>Connect with me</strong><ArrowUpRight/></a><a href={links.github} target="_blank" rel="noreferrer"><span><Github size={19}/> GITHUB</span><strong>Explore my repositories</strong><ArrowUpRight/></a><a href={links.resume} target="_blank" rel="noreferrer"><span><FileText size={19}/> RÉSUMÉ</span><strong>View / download PDF</strong><ArrowUpRight/></a></div></div></section>
+  </main><footer className="footer"><a className="brand" href="#top">PB<span>.</span></a><span>Designed & built by Parakandla Bharath</span><a href="#top">BACK TO TOP ↑</a><small>© {new Date().getFullYear()} · Built with React</small></footer>
+ </div>
 }
