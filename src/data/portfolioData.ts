@@ -299,7 +299,7 @@ export const PROJECTS: ProjectItem[] = [
     id: 'portfolio-site',
     index: '07',
     title: 'Developer Portfolio',
-    repoName: 'parakandla-bharath-portfolio',
+    repoName: 'ParakandlaBharath-Portflio',
     subtitle: 'TypeScript · React · Vite',
     primaryLanguage: 'TypeScript',
     updatedLabel: 'Dec 2026',
@@ -312,7 +312,7 @@ export const PROJECTS: ProjectItem[] = [
     built:
       'A responsive TypeScript, React, and Vite portfolio site deployed on Vercel showcasing projects, stack fundamentals, milestones, and accessible interactive navigation.',
     stack: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'Vercel'],
-    repoUrl: 'https://github.com/parakandlabharath/parakandla-bharath-portfolio',
+    repoUrl: 'https://github.com/parakandlabharath/ParakandlaBharath-Portflio',
     repoLabel: 'View Source',
     imageAlt: 'Parakandla Bharath personal developer portfolio repository preview',
     visualVariant: 'portfolio',
@@ -360,11 +360,11 @@ export const PROJECTS: ProjectItem[] = [
     category: 'Practice & Learning',
     tags: ['Java & Spring', 'Practice & Learning'],
     summary:
-      'Structured Java repository capturing ongoing solutions for arrays, strings, recursion, sorting, and core problem-solving patterns.',
+      'Java repository focused on binary-search exercises, including a median-of-two-sorted-arrays problem.',
     problem:
       'Building fluency in technical interviews and backend efficiency requires consistent daily algorithm practice in Java.',
     built:
-      'An active GitHub repository documenting data structures and algorithms implementations written in Java with clear, readable logic.',
+      'A focused set of Java binary-search implementations for continued algorithm practice.',
     stack: ['Java', 'Arrays & Strings', 'Recursion', 'Complexity Analysis'],
     repoUrl: 'https://github.com/parakandlabharath/DSA-Practice',
     repoLabel: 'View Source',
