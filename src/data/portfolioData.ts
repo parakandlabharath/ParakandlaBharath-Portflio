@@ -435,17 +435,17 @@ export const PROJECTS: ProjectItem[] = [
     index: '12',
     title: 'Java Basics Practice',
     repoName: 'Java-Basics-Practice',
-    subtitle: 'Java · OOP · Multithreading',
+    subtitle: 'Java · OOP · Collections',
     primaryLanguage: 'Java',
     updatedLabel: 'Nov 2026',
     category: 'Practice & Learning',
     tags: ['Java & Spring', 'Practice & Learning'],
     summary:
-      'Java practice programs covering language fundamentals, OOP, collections, interfaces, and multithreading.',
+      'Java practice programs covering language fundamentals, OOP, collections, interfaces, and standalone exercises.',
     problem:
       'Strong backend frameworks like Spring Boot depend on rock-solid mastery of Core Java concepts underneath.',
     built:
-      'A structured collection of standalone Java programs practicing encapsulation, inheritance, collections framework, interfaces, and basic concurrency.',
+      'A structured collection of standalone Java programs practicing language fundamentals, encapsulation, inheritance, collections framework, and interfaces.',
     stack: ['Java', 'OOP', 'Collections', 'Interfaces', 'Multithreading'],
     repoUrl: 'https://github.com/parakandlabharath/Java-Basics-Practice',
     repoLabel: 'View Source',
