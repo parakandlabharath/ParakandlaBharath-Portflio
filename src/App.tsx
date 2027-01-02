@@ -1,28 +1,263 @@
-import { useState } from 'react';
-import HeroAndRecorder from './sections/hero-and-recorder/HeroAndRecorder';
-import { ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail, Menu, X, FileText, Code2, Layers3, Terminal, ExternalLink } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import {
+  ArrowDown,
+  ArrowUpRight,
+  BriefcaseBusiness,
+  Code2,
+  FileText,
+  Github,
+  GraduationCap,
+  Linkedin,
+  Mail,
+  Menu,
+  X,
+} from 'lucide-react';
+import {
+  ASSETS,
+  MILESTONES,
+  PROFILE,
+  PROJECTS,
+  PROJECT_CATEGORIES,
+  SKILL_GROUPS,
+  type ProjectCategory,
+} from './data/portfolioData';
 
-const projects = [
-  {n:'01',name:'Mana Suraksha',type:'Java · Spring Boot · Digital Safety',desc:'A digital-fraud awareness prototype for inspecting suspicious SMS text, website links and phone-number formats.',tags:['Java','Spring Boot','REST APIs'],url:'https://github.com/parakandlabharath/Mana-Suraksha',status:'Prototype'},
-  {n:'02',name:'PricePulse India',type:'Full-stack · Price & delivery tracking',desc:'A tracking application concept covering products, orders, shipment status and delivery updates.',tags:['React','TypeScript','APIs'],url:'https://github.com/parakandlabharath/Online-price-tracking',status:'Project'},
-  {n:'03',name:'Code Quest',type:'TypeScript · React · Express',desc:'A coding-practice playground with JavaScript challenges, interactive lessons, learner rewards and optional AI hints.',tags:['React','TypeScript','Node.js'],url:'https://github.com/parakandlabharath/Code-Quest',status:'Project'},
-  {n:'04',name:'Full-Stack Calculator',type:'Java · Spring · REST / JSON',desc:'A focused web calculator demonstrating browser-to-Spring calculation logic over REST/JSON endpoints.',tags:['Java','Spring','JavaScript'],url:'https://github.com/parakandlabharath',status:'Project'},
-];
-const skills=[['Languages','Java','JavaScript','C++'],['Backend','Core Java','Spring Boot','REST APIs','Node.js'],['Frontend','HTML','CSS','React','TypeScript'],['Data & Tools','SQL','MySQL','Git','GitHub']];
-const links={github:'https://github.com/parakandlabharath',linkedin:'https://linkedin.com/in/bharath-kumar-181316296/',email:'mailto:parakandlabharath@gmail.com',resume:'/resume.pdf'};
-export default function App(){
- const [menu,setMenu]=useState(false);
- const nav=[['About','about'],['Skills','skills'],['Work','work'],['Journey','journey'],['Contact','contact']];
- return <div className="site-shell">
-  <HeroAndRecorder />
-  <main id="top">
+const navigation = [
+  ['About', '#about'],
+  ['Skills', '#skills'],
+  ['Projects', '#projects'],
+  ['Journey', '#journey'],
+  ['Contact', '#contact'],
+] as const;
 
-   <section className="intro-band"><span>JAVA & OOP</span><i>✳</i><span>REST API DEVELOPMENT</span><i>✳</i><span>FULL-STACK APPLICATIONS</span><i>✳</i><span>CONTINUOUS LEARNING</span></section>
-   <section id="about" className="content-section section-pad"><div className="section-label">01 — ABOUT</div><div className="about-grid"><h2>Curious by nature.<br/><em>Practical by design.</em></h2><div className="about-copy"><p className="lead">I enjoy turning concepts into working applications and understanding how each part fits together.</p><p>My current focus is strengthening Core Java, object-oriented programming and backend development with Spring Boot and REST APIs. I also work with frontend technologies to understand the complete application flow.</p><p>I value readable code, steady practice, clear documentation and learning from feedback.</p><a className="text-link" href={links.resume} target="_blank" rel="noreferrer">View my résumé <ArrowUpRight size={16}/></a></div></div><div className="about-facts"><div><span>EDUCATION</span><strong>B.Tech, Computer Science</strong><small>K K R & K S R Institute of Technology and Sciences</small></div><div><span>GRADUATION</span><strong>2026</strong><small>CGPA 7.60</small></div><div><span>CAREER FOCUS</span><strong>Java Backend</strong><small>Open to full-stack roles too</small></div></div></section>
-   <section id="skills" className="content-section section-pad skills-section"><div className="section-label">02 — TOOLKIT</div><div className="section-heading"><h2>Technologies I <em>work with.</em></h2><p>A practical toolkit built through coursework, projects and continued practice.</p></div><div className="skill-grid">{skills.map(([title,...items],i)=><article className="skill-card" key={title}><div className="skill-index">0{i+1}</div><h3>{title}</h3><div className="skill-tags">{items.map(s=><span key={s}>{s}</span>)}</div></article>)}</div></section>
-   <section id="work" className="content-section section-pad work-section"><div className="section-label">03 — SELECTED WORK</div><div className="section-heading"><h2>Projects with a <em>purpose.</em></h2><p>A selection of applications and learning projects. Open a repository to explore its code and current state.</p></div><div className="project-list">{projects.map(p=><article className="project-row" key={p.n}><div className="project-number">{p.n}</div><div className="project-main"><div className="project-meta">{p.type} <span>· {p.status}</span></div><h3>{p.name}</h3><p>{p.desc}</p><div className="project-tags">{p.tags.map(t=><span key={t}>{t}</span>)}</div></div><a className="project-link" href={p.url} target="_blank" rel="noreferrer" aria-label={'View '+p.name+' repository'}><ArrowUpRight/></a></article>)}</div><div className="all-work"><a className="text-link" href={links.github} target="_blank" rel="noreferrer">More on GitHub <ExternalLink size={15}/></a></div></section>
-   <section id="journey" className="content-section section-pad journey-section"><div className="section-label">04 — JOURNEY</div><div className="section-heading"><h2>Learning is <em>the work.</em></h2><p>Education and early professional experience.</p></div><div className="timeline"><article><span className="timeline-date">MAY — JUL 2023</span><div><h3>Java Full-Stack Development Intern</h3><p className="timeline-org">IIIDT – Blackbucks</p><p>Internship in Java full-stack development.</p></div></article><article><span className="timeline-date">2022 — 2026</span><div><h3>B.Tech — Computer Science & Engineering</h3><p className="timeline-org">K K R & K S R Institute of Technology and Sciences</p><p>Graduated in 2026 · CGPA 7.60</p></div></article></div><div className="learning-note"><Code2 size={20}/><div><strong>Currently growing through practice</strong><p>Core Java, data structures and algorithms, Spring Boot, SQL and system design.</p></div></div></section>
-   <section id="contact" className="contact-section section-pad"><div className="section-label">05 — CONTACT</div><div className="contact-grid"><div><p className="hero-kicker">HAVE A ROLE OR PROJECT IN MIND?</p><h2>Let's build<br/><em>something useful.</em></h2><p className="contact-copy">I'm open to entry-level Java backend and full-stack opportunities. Feel free to reach out.</p></div><div className="contact-links"><a href={links.email}><span><Mail size={19}/> EMAIL</span><strong>parakandlabharath@gmail.com</strong><ArrowUpRight/></a><a href={links.linkedin} target="_blank" rel="noreferrer"><span><Linkedin size={19}/> LINKEDIN</span><strong>Connect with me</strong><ArrowUpRight/></a><a href={links.github} target="_blank" rel="noreferrer"><span><Github size={19}/> GITHUB</span><strong>Explore my repositories</strong><ArrowUpRight/></a><a href={links.resume} target="_blank" rel="noreferrer"><span><FileText size={19}/> RÉSUMÉ</span><strong>View / download PDF</strong><ArrowUpRight/></a></div></div></section>
-  </main><footer className="footer"><a className="brand" href="#top">PB<span>.</span></a><span>Designed & built by Parakandla Bharath</span><a href="#top">BACK TO TOP ↑</a><small>© {new Date().getFullYear()} · Built with React</small></footer>
- </div>
+export default function App() {
+  const [activeCategory, setActiveCategory] = useState<ProjectCategory>('All');
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const visibleProjects = activeCategory === 'All'
+    ? PROJECTS
+    : PROJECTS.filter((project) => project.category === activeCategory || project.tags.includes(activeCategory));
+
+  useEffect(() => {
+    const elements = Array.from(document.querySelectorAll<HTMLElement>('.reveal'));
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      elements.forEach((element) => element.classList.add('is-visible'));
+      return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -32px 0px' });
+
+    elements.forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
+
+  const closeMenu = () => setMenuOpen(false);
+
+  return (
+    <div className="site-shell" id="top">
+      <header className="topbar">
+        <a className="brand" href="#top" aria-label="Parakandla Bharath home">PB<span>.</span></a>
+        <nav className={menuOpen ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">
+          {navigation.map(([label, href]) => (
+            <a href={href} key={href} onClick={closeMenu}>{label}</a>
+          ))}
+          <a className="nav-cta" href={PROFILE.mailto} onClick={closeMenu}>Let's talk <ArrowUpRight size={15} /></a>
+        </nav>
+        <button
+          className="menu-toggle"
+          type="button"
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? <X size={22} /> : <Menu size={22} />}
+        </button>
+      </header>
+
+      <main>
+        <section className="hero section-wrap">
+          <div className="hero-copy reveal">
+            <p className="eyebrow"><span className="status-dot" /> {PROFILE.availability}</p>
+            <h1>Building thoughtful<br /><em>Java applications.</em></h1>
+            <p className="hero-description">
+              I'm <strong>{PROFILE.name}</strong>, a Computer Science graduate focused on Java backend and full-stack development.
+              I enjoy turning concepts into practical applications and understanding how each layer works.
+            </p>
+            <div className="hero-actions">
+              <a className="button button-primary" href="#projects">Explore projects <ArrowDown size={16} /></a>
+              <a className="button button-secondary" href={PROFILE.resumeUrl} target="_blank" rel="noreferrer">
+                View résumé <FileText size={16} />
+              </a>
+            </div>
+            <div className="hero-meta">
+              <span><Code2 size={15} /> Java · Spring Boot · REST APIs</span>
+              <span>{PROFILE.location}</span>
+            </div>
+          </div>
+          <div className="hero-visual reveal">
+            <div className="portrait-panel glass">
+              <div className="portrait-topline"><span>DEVELOPER PROFILE</span><span>01 / 01</span></div>
+              <div className="portrait-image-wrap">
+                <img src={ASSETS.portrait} alt="Portrait of Parakandla Bharath" className="portrait-image" />
+              </div>
+              <div className="portrait-caption">
+                <div><strong>{PROFILE.name}</strong><span>{PROFILE.role}</span></div>
+                <span className="portrait-mark">PB.</span>
+              </div>
+            </div>
+            <div className="hero-orbit orbit-one" aria-hidden="true" />
+            <div className="hero-orbit orbit-two" aria-hidden="true" />
+          </div>
+        </section>
+
+        <section className="intro-strip">
+          <div className="section-wrap intro-strip-inner">
+            <span>CORE JAVA</span><i>✳</i><span>BACKEND DEVELOPMENT</span><i>✳</i><span>REST API DESIGN</span><i>✳</i><span>CONTINUOUS LEARNING</span>
+          </div>
+        </section>
+
+        <section id="about" className="section-wrap content-section reveal">
+          <div className="section-kicker">01 / ABOUT</div>
+          <div className="about-layout">
+            <h2>Curious by nature.<br /><em>Practical by design.</em></h2>
+            <div className="about-copy">
+              <p>{PROFILE.bio}</p>
+              <p>{PROFILE.approach}</p>
+              <div className="about-facts">
+                <div><GraduationCap size={18} /><span>{PROFILE.educationSummary}</span></div>
+                <div><BriefcaseBusiness size={18} /><span>Java Full-Stack Development Intern · IIIDT–Blackbucks</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="skills" className="section-wrap content-section reveal">
+          <div className="section-kicker">02 / TOOLKIT</div>
+          <div className="section-heading">
+            <h2>Tools I use to <em>build.</em></h2>
+            <p>A practical toolkit developed through coursework, project work and regular practice.</p>
+          </div>
+          <div className="skills-grid">
+            {SKILL_GROUPS.map((group, index) => (
+              <article className="skill-card" key={group.title}>
+                <span className="card-index">0{index + 1}</span>
+                <h3>{group.title}</h3>
+                <p>{group.subtitle}</p>
+                <div className="skill-tags">
+                  {group.items.map((skill) => <span key={skill}>{skill}</span>)}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="projects" className="section-wrap content-section reveal">
+          <div className="section-kicker">03 / SELECTED WORK</div>
+          <div className="section-heading projects-heading">
+            <div><h2>Projects with a <em>purpose.</em></h2><p>Explore the code, implementation choices and current limitations.</p></div>
+            <a className="inline-link" href={PROFILE.github} target="_blank" rel="noreferrer">All repositories <ArrowUpRight size={16} /></a>
+          </div>
+          <div className="filter-row" aria-label="Filter projects">
+            {PROJECT_CATEGORIES.map((category) => (
+              <button
+                className={activeCategory === category ? 'filter-chip active' : 'filter-chip'}
+                key={category}
+                type="button"
+                aria-pressed={activeCategory === category}
+                onClick={() => setActiveCategory(category)}
+              >
+                {category}
+              </button>
+            ))}
+          </div>
+          <div className="projects-grid">
+            {visibleProjects.map((project) => (
+              <article className="project-card" key={project.id}>
+                {project.image ? (
+                  <div className="project-image-wrap">
+                    <img src={project.image} alt={project.imageAlt} loading="lazy" />
+                  </div>
+                ) : (
+                  <div className="project-placeholder">
+                    <span>{project.primaryLanguage}</span>
+                    <strong>{project.title}</strong>
+                    <small>{project.updatedLabel}</small>
+                  </div>
+                )}
+                <div className="project-card-body">
+                  <div className="project-topline"><span>{project.subtitle}</span><span>{project.updatedLabel}</span></div>
+                  <h3>{project.title}</h3>
+                  <p>{project.summary}</p>
+                  <div className="project-tags">
+                    {project.stack.slice(0, 5).map((tag) => <span key={tag}>{tag}</span>)}
+                  </div>
+                  {project.note && <p className="project-note"><strong>Current scope:</strong> {project.note}</p>}
+                  {project.repoUrl && (
+                    <a className="project-link" href={project.repoUrl} target="_blank" rel="noreferrer">
+                      View source <ArrowUpRight size={16} />
+                    </a>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="journey" className="section-wrap content-section reveal">
+          <div className="section-kicker">04 / JOURNEY</div>
+          <div className="section-heading"><h2>Learning is <em>the work.</em></h2><p>Education and early professional experience.</p></div>
+          <div className="timeline">
+            {MILESTONES.map((milestone) => (
+              <article className="timeline-item" key={milestone.id}>
+                <div className="timeline-date">{milestone.period}</div>
+                <div className="timeline-content">
+                  <span className="timeline-kind">{milestone.kind}</span>
+                  <h3>{milestone.title}</h3>
+                  <p className="timeline-org">{milestone.org}</p>
+                  <p>{milestone.description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+          <div className="education-summary">
+            <span>ACADEMIC RESULT</span>
+            <strong>{PROFILE.cgpa} <small>/ 10 CGPA</small></strong>
+            <p>{PROFILE.graduation}</p>
+          </div>
+        </section>
+
+        <section id="contact" className="section-wrap contact-section reveal">
+          <div className="section-kicker">05 / CONTACT</div>
+          <div className="contact-layout">
+            <div>
+              <p className="eyebrow">OPEN TO ENTRY-LEVEL OPPORTUNITIES</p>
+              <h2>Let's build<br /><em>something useful.</em></h2>
+              <p className="contact-description">Interested in Java backend or full-stack roles. I would be glad to connect and discuss opportunities.</p>
+            </div>
+            <div className="contact-links">
+              <a href={PROFILE.mailto}><span><Mail size={18} /> EMAIL</span><strong>{PROFILE.email}</strong><ArrowUpRight size={17} /></a>
+              <a href={PROFILE.linkedin} target="_blank" rel="noreferrer"><span><Linkedin size={18} /> LINKEDIN</span><strong>Connect professionally</strong><ArrowUpRight size={17} /></a>
+              <a href={PROFILE.github} target="_blank" rel="noreferrer"><span><Github size={18} /> GITHUB</span><strong>Explore my repositories</strong><ArrowUpRight size={17} /></a>
+              <a href={PROFILE.resumeUrl} target="_blank" rel="noreferrer"><span><FileText size={18} /> RÉSUMÉ</span><strong>View / download PDF</strong><ArrowUpRight size={17} /></a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="footer section-wrap">
+        <a className="brand" href="#top">PB<span>.</span></a>
+        <span>Designed and built by {PROFILE.name}</span>
+        <a href="#top">BACK TO TOP ↑</a>
+        <small>© {new Date().getFullYear()} · React · TypeScript</small>
+      </footer>
+    </div>
+  );
 }
