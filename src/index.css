@@ -31,3 +31,24 @@ body { background: #ffffff; color: #171717; }
 @media(max-width:640px) {
   .nav-links { background: #ffffff; border-color: #e7e5e4; }
 }
+
+
+/* Expanded project cards: readable detail without changing the site's visual language */
+.project-detail { grid-template-columns: 48px minmax(0, 1fr); gap: 24px; padding-top: 42px; padding-bottom: 42px; }
+.project-detail:hover { padding-left: 8px; padding-right: 8px; }
+.project-detail .project-main h3 { font-size: 30px; }
+.project-built { margin-top: 22px; }
+.project-built h4 { margin: 0 0 12px; color: #24211f; font: 600 12px var(--mono); letter-spacing: .5px; text-transform: uppercase; }
+.project-built ul { margin: 0; padding-left: 19px; display: grid; gap: 8px; max-width: 820px; color: #625e59; font-size: 13px; line-height: 1.65; }
+.project-note { margin-top: 18px !important; padding: 13px 15px; border-left: 2px solid var(--red); background: rgba(255,64,87,.045); max-width: 850px !important; }
+.project-note strong { color: #262321; }
+.project-actions { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 20px; }
+.project-actions a { display: inline-flex; align-items: center; gap: 7px; color: #24211f; font: 500 11px var(--mono); border-bottom: 1px solid #d8d3ce; padding-bottom: 6px; transition: color .2s, border-color .2s; }
+.project-actions a:hover { color: var(--red); border-color: var(--red); }
+@media(max-width:640px) {
+  .project-detail { grid-template-columns: 25px minmax(0,1fr); gap: 10px; padding-top: 30px; padding-bottom: 30px; }
+  .project-detail .project-main h3 { font-size: 23px; }
+  .project-built ul { font-size: 12px; gap: 7px; }
+  .project-actions { gap: 12px 16px; }
+  .project-actions a { font-size: 10px; }
+}
