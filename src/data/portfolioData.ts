@@ -72,7 +72,7 @@ export interface SkillGroup {
   accent: 'dark' | 'cobalt' | 'light' | 'mustard';
 }
 
-const BASE_URL = import.meta.env.BASE_URL;
+const BASE_URL = import.meta.env?.BASE_URL ?? '/';
 
 export const ASSETS = {
   heroWorkbench: new URL('../assets/images/hero_workbench_deep_1798526795645.jpg', import.meta.url).href,
