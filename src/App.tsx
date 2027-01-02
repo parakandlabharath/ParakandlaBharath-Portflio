@@ -1,4 +1,4 @@
-import PortfolioMotionHero from './components/ui/PortfolioMotionHero';
+import PortfolioMotionHero from './components/ui/PortfolioMotionHero.tsx';
 import { ArrowUpRight, Github, Linkedin, Mail, FileText, Code2, ExternalLink } from 'lucide-react';
 
 const projects = [
