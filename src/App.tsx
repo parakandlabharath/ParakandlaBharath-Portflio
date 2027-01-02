@@ -1,4 +1,4 @@
-import HeroAndRecorder from './sections/hero-and-recorder/HeroAndRecorder';
+import PortfolioMotionHero from './components/ui/PortfolioMotionHero';
 import { ArrowUpRight, Github, Linkedin, Mail, FileText, Code2, ExternalLink } from 'lucide-react';
 
 const projects = [
@@ -85,7 +85,7 @@ const links = { github: 'https://github.com/parakandlabharath', linkedin: 'https
 
 export default function App() {
   return <div className="site-shell">
-    <HeroAndRecorder />
+    <PortfolioMotionHero />
     <main id="top">
       <section className="intro-band"><span>JAVA & OOP</span><i>✳</i><span>REST API DEVELOPMENT</span><i>✳</i><span>FULL-STACK APPLICATIONS</span><i>✳</i><span>CONTINUOUS LEARNING</span></section>
       <section id="about" className="content-section section-pad"><div className="section-label">01 — ABOUT</div><div className="about-grid"><h2>Curious by nature.<br/><em>Practical by design.</em></h2><div className="about-copy"><p className="lead">I enjoy turning concepts into working applications and understanding how each part fits together.</p><p>My current focus is strengthening Core Java, object-oriented programming and backend development with Spring Boot and REST APIs. I also work with frontend technologies to understand the complete application flow.</p><p>I value readable code, steady practice, clear documentation and learning from feedback.</p><a className="text-link" href={links.resume} target="_blank" rel="noreferrer">View my résumé <ArrowUpRight size={16}/></a></div></div><div className="about-facts"><div><span>EDUCATION</span><strong>B.Tech, Computer Science</strong><small>K K R & K S R Institute of Technology and Sciences</small></div><div><span>GRADUATION</span><strong>2026</strong><small>CGPA 7.60</small></div><div><span>CAREER FOCUS</span><strong>Java Backend</strong><small>Open to full-stack roles too</small></div></div></section>
