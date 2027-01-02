@@ -1,6 +1,5 @@
 {
-  "name": "Parakandla Bharath — Portfolio",
-  "description": "Java Backend and Full-Stack Developer portfolio of Parakandla Bharath, featuring interactive project showcases, architecture previews, core stack, experience, and contact.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "name": "Parakandla Bharath — Java Backend & Full-Stack Portfolio",
+  "description": "Portfolio of Parakandla Bharath featuring Java backend, full-stack and learning projects.",
+  "requestFramePermissions": []
 }
