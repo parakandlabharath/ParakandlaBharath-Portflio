@@ -1,0 +1,45 @@
+name: Portfolio CI
+
+on:
+  push:
+    branches: [main, 'maintenance/**']
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'index.html'
+      - 'package.json'
+      - 'vite.config.ts'
+      - 'tsconfig.json'
+      - '.github/workflows/ci.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'index.html'
+      - 'package.json'
+      - 'vite.config.ts'
+      - 'tsconfig.json'
+      - '.github/workflows/ci.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: npm install
+      - name: Audit production and development dependencies
+        run: npm audit --audit-level=high
+      - name: Run utility tests
+        run: npm test
+      - name: Type-check TypeScript
+        run: npm run lint
+      - name: Build production site
+        run: npm run build
