@@ -31,4 +31,4 @@ The project is a Vite frontend. Deploy the repository using a Vite-compatible st
 Parakandla Bharath
 
 - GitHub: https://github.com/parakandlabharath
-- LinkedIn: https://www.linkedin.com/in/bharat-kumar-181316296/
+- LinkedIn: https://www.linkedin.com/in/bharath-kumar-181316296/
