@@ -3,81 +3,80 @@ import { ArrowUpRight, Github, Linkedin, Mail, FileText, Code2, ExternalLink } f
 
 const projects = [
   {
-    n: '01', name: 'Mana Suraksha', category: 'Digital safety · Java backend',
-    summary: 'A digital-safety prototype that helps users inspect suspicious SMS text, website URL structures and Indian phone-number formats, then understand the returned findings.',
-    stack: ['Java 17', 'Spring Boot', 'REST API', 'HTML', 'CSS', 'JavaScript'],
-    built: ['Core Java SMS analysis using starter heuristic rules, with JUnit tests.', 'URL structure checks that parse links locally and never open them.', 'Indian phone-number input normalisation and validation.', 'Spring Boot endpoints for SMS, URL, phone and API health checks.', 'A starter browser interface connected to the analysis API.', 'An initial MySQL schema design.'],
-    status: 'Working prototype',
-    note: 'Not a production fraud detector. The SQL schema is not connected; authentication, report moderation, trusted threat feeds and full Telugu localisation are not implemented.',
+    n: '01', name: 'Word Notebook', category: 'Java · Vocabulary management',
+    summary: 'A console-based Java application for building and tracking a personal vocabulary list.',
+    stack: ['Java 17', 'OOP', 'File handling'],
+    built: ['Add noun and verb entries with meanings and example sentences.', 'List saved vocabulary entries and search for words.', 'Track learning state using NEW and LEARNED statuses.', 'Generate a learning progress report.', 'Persist vocabulary locally in data/words.txt.', 'Use an abstract WordEntry type with NounEntry and VerbEntry implementations.'],
+    status: 'Console application',
+    note: 'Vocabulary data and reports are stored locally in text files; this is not a web or mobile application.',
+    repo: 'https://github.com/parakandlabharath/word-notebook'
+  },
+  {
+    n: '02', name: 'Campus Placement Management System', category: 'Java · JDBC · MySQL',
+    summary: 'A menu-driven console application for managing student profiles, job opportunities and placement applications.',
+    stack: ['Java 21', 'JDBC', 'MySQL 8'],
+    built: ['Register students with department, semester marks and skills.', 'Calculate and display academic percentage.', 'Add and browse company job openings.', 'Check minimum-percentage eligibility before applying.', 'Track applications as Pending, Selected or Rejected.', 'Admin menu to review students, jobs and applications and update decisions.', 'Use PreparedStatement, ResultSet, generated keys, batch inserts and transactions.'],
+    status: 'Academic console project',
+    note: 'The admin menu is for demonstration and does not implement secure admin authentication.',
+    repo: 'https://github.com/parakandlabharath/campus-placement-management-system'
+  },
+  {
+    n: '03', name: 'Mana Suraksha', category: 'Java · Digital safety prototype',
+    summary: 'A learning prototype that helps users inspect suspicious SMS text, URL structures and Indian phone-number formats.',
+    stack: ['Java 17', 'Spring Boot', 'REST API', 'HTML', 'CSS', 'JavaScript', 'JUnit'],
+    built: ['Core Java SMS analysis using starter heuristic rules.', 'Local URL structure checks that do not open submitted links.', 'Indian phone-number input normalisation and validation.', 'Spring Boot endpoints for SMS, URL, phone and health checks.', 'Starter browser interface connected to the analysis API.', 'Initial MySQL schema design.'],
+    status: 'Early working prototype',
+    note: 'Not a production fraud detector. The SQL schema is not connected; authentication, report moderation, trusted threat feeds and Android are not implemented.',
     repo: 'https://github.com/parakandlabharath/Mana-Suraksha',
     demo: 'https://mana-suraksha-web-parakandla-bharath.vercel.app/',
     extra: { label: 'API deployment', url: 'https://mana-suraksha-api-parakandla-bharath.vercel.app/' }
   },
   {
-    n: '02', name: 'PricePulse India', category: 'Product watchlist · Full stack',
-    summary: 'A product watchlist and price-analysis demo for Indian shoppers. Users can organise products, set target prices and review sample or AI-estimated price observations.',
-    stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Express', 'Gemini API'],
-    built: ['Product watchlist with category, search, sort and favourite filters.', 'Add products using a URL or search phrase for optional AI-assisted analysis.', 'Edit target prices and manage browser-local notifications.', 'Product detail view with price observations and estimated store comparisons.', 'Validated JSON export and import for products, price history and notifications.', 'Optional AI shopping assistant using the current watchlist context.', 'Express API with input validation and serverless Vercel deployment.'],
-    status: 'Working demo',
-    note: 'Not a live retailer tracker. Sample data and AI estimates are not verified retailer quotes; automatic price refresh is intentionally disabled until a legitimate provider is integrated.',
-    repo: 'https://github.com/parakandlabharath/Online-price-tracking',
-    demo: 'https://pricepulse-india-parakandla-bharath.vercel.app/'
-  },
-  {
-    n: '03', name: 'Code Quest', category: 'Gamified JavaScript learning',
-    summary: 'A browser-based coding-practice application combining JavaScript challenges, short lessons, quizzes and local learner rewards.',
-    stack: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS', 'Node.js', 'Express', 'Gemini API'],
-    built: ['Beginner, intermediate and advanced JavaScript challenges with starter code and hints.', 'Interactive lessons with quizzes and one-time lesson rewards.', 'Local learner profile with XP, ByteCoins, badges and an avatar/theme shop.', 'Validated JSON backup and restore for profile and custom challenges.', 'Express endpoints for a demo leaderboard and optional Gemini learning assistance.', 'Unit tests for reward rules, backup parsing and API input validation.'],
-    status: 'Working prototype',
-    note: 'Submitted JavaScript is not executed. The leaderboard is unauthenticated and in-memory; profile data is browser-local and there is no cross-device account sync.',
+    n: '04', name: 'Code Quest', category: 'React · JavaScript learning',
+    summary: 'A browser-based coding-practice application with JavaScript challenges, interactive lessons and learner rewards.',
+    stack: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS', 'Node.js', 'Express'],
+    built: ['Beginner, intermediate and advanced JavaScript challenges with starter code and hints.', 'Interactive lessons with quizzes and one-time lesson rewards.', 'Local learner profile with XP, ByteCoins, badges and avatar/theme shop.', 'Validated JSON export and import for profile and custom challenges.', 'Express endpoints for a demo leaderboard and optional Gemini learning assistance.', 'Unit tests for reward rules, backup parsing and API input validation.'],
+    status: 'Learning prototype',
+    note: 'Submitted JavaScript is not executed. The leaderboard is unauthenticated and in-memory; profile data is browser-local with no cross-device account sync.',
     repo: 'https://github.com/parakandlabharath/Code-Quest',
     demo: 'https://code-quest-parakandla-bharath.vercel.app/'
   },
   {
-    n: '04', name: 'Task Collaboration', category: 'Team workspace · Real-time updates',
-    summary: 'A team task workspace prototype for organising project work and viewing task changes through multiple layouts.',
-    stack: ['React 19', 'TypeScript', 'Express', 'Node.js', 'WebSocket', 'Gemini API'],
-    built: ['Create projects and tasks; update, move and delete tasks.', 'Kanban workflow with backlog, to-do, in-progress, review and done states.', 'List, calendar and priority-matrix task views.', 'Task comments and project activity history.', 'WebSocket broadcasts for project updates and connected-user presence.', 'Server-side JSON file persistence with workspace validation.', 'Optional AI task breakdown and project summaries.'],
+    n: '05', name: 'Task Collaboration', category: 'React · Team task workspace',
+    summary: 'A team task workspace prototype with multiple task views, comments, activity history and WebSocket-based updates.',
+    stack: ['React 19', 'TypeScript', 'Express', 'Node.js', 'WebSocket'],
+    built: ['Create projects and tasks; update, move and delete tasks.', 'Kanban workflow with backlog, to-do, in-progress, review and done states.', 'List, calendar and priority-matrix task views.', 'Task comments and project activity history.', 'WebSocket broadcasts for project updates and connected-user presence.', 'Server-side JSON file persistence with workspace validation.'],
     status: 'Prototype / in development',
     note: 'Demo identities are not authenticated accounts. Project membership is not production-authorised, and JSON file persistence is not a transactional multi-instance database.',
     repo: 'https://github.com/parakandlabharath/Task-Collaboration',
     demo: 'https://task-collaboration-parakandla-bharath.vercel.app/'
   },
   {
-    n: '05', name: 'Java Basics Practice', category: 'Java fundamentals · Practice collection',
-    summary: 'An organised collection of Java 17 examples and small exercises used to practise fundamentals, OOP, collections and interview-style problems.',
-    stack: ['Java 17', 'OOP', 'Collections', 'JUnit / JDK tests'],
-    built: ['Basics: operators, loops, patterns, prime-number and number programs.', 'OOP examples covering inheritance, abstract classes, interfaces and sealed classes.', 'Collections practice with TreeSet, Comparable, HashSet, equals() and hashCode().', 'Employee Management console project with add, view, search, update and delete operations plus local file persistence.', 'Mana Suraksha Core Java learning prototype with SMS, URL and phone-format checks.', 'Organised runnable examples and a GitHub Actions compilation/test workflow.'],
-    status: 'Ongoing learning repository',
-    note: 'The repository also keeps earlier incomplete source snapshots in an originals archive; use the organised examples for the cleaned-up practice set.',
+    n: '06', name: 'AGRIVISION — Plant Disease Detection', category: 'React · AI-assisted image analysis',
+    summary: 'A plant-leaf image analysis application that returns a structured disease prediction and care guidance for supported PlantVillage classes.',
+    stack: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS', 'Express', 'Gemini API'],
+    built: ['Upload JPEG, PNG and WebP leaf images.', 'Return a predicted class, confidence and top candidate classes.', 'Display severity, possible causes, remedies, precautions and seasonal-care guidance.', 'Browse the supported PlantVillage class catalogue.', 'Keep scan history locally in the browser.', 'Expose health, class-catalogue and image-prediction API routes.'],
+    status: 'Application prototype',
+    note: 'The current prediction route uses the Gemini API, not a locally trained Swin Transformer. Predictions and attention-style overlays are not independently validated; this is educational decision support, not expert diagnosis.',
+    repo: 'https://github.com/parakandlabharath/parakandlabharath-Agrivision-Plant-Disease-Detection'
+  },
+  {
+    n: '07', name: 'Employee Management System', category: 'Core Java · Console application',
+    summary: 'A Java console mini-project for managing employee records as part of the Java Basics Practice repository.',
+    stack: ['Java 17', 'OOP', 'ArrayList', 'File handling'],
+    built: ['Add and view employee records.', 'Search and update employee information.', 'Delete employee records.', 'Persist records locally and reload them after restart.', 'Practise encapsulation, constructors, exception handling and input validation.'],
+    status: 'Java learning mini-project',
+    note: 'This is a local console application with file-based persistence, not a web application or database-backed HR system.',
     repo: 'https://github.com/parakandlabharath/Java-Basics-Practice'
   },
   {
-    n: '06', name: 'Java Interface Addition', category: 'Core Java · Interfaces',
-    summary: 'A small Java example showing how an interface defines a common addition operation and how different classes implement it for numeric types.',
-    stack: ['Java', 'Interfaces', 'Method implementation'],
-    built: ['Addition interface declares the add() contract.', 'IntAddition implements addition for int values.', 'LongAddition implements addition for long values.', 'AdditionOperation invokes implementations through the interface.', 'MainProgram demonstrates both implementations.'],
+    n: '08', name: 'Java Interface Addition', category: 'Core Java · OOP exercise',
+    summary: 'A focused Java example demonstrating an Addition interface and implementations for integer and long values.',
+    stack: ['Java', 'Interfaces', 'OOP'],
+    built: ['Define the add() method in the Addition interface.', 'Implement integer addition in IntAddition.', 'Implement long addition in LongAddition.', 'Call implementations through AdditionOperation.', 'Run both examples from MainProgram.'],
     status: 'Completed practice example',
-    note: 'A focused interface/OOP exercise rather than a full application.',
+    note: 'A focused interface exercise rather than a full application.',
     repo: 'https://github.com/parakandlabharath/Java-Interface-Addition'
-  },
-  {
-    n: '07', name: 'DSA Practice', category: 'Data structures & algorithms',
-    summary: 'A Java 17 problem-practice repository currently focused on binary-search patterns and variations.',
-    stack: ['Java 17', 'Algorithms', 'Binary Search'],
-    built: ['Binary search in sorted integer and string arrays.', 'Ceiling, floor and insertion position of a target.', 'First and last occurrence, including occurrence count.', 'Peak element search.', 'Median of two sorted arrays.'],
-    status: 'Ongoing practice',
-    note: 'The currently documented coverage is binary search; additional DSA topics can be added as they are practised.',
-    repo: 'https://github.com/parakandlabharath/DSA-Practice'
-  },
-  {
-    n: '08', name: 'System Design Learning', category: 'Backend architecture · Study notes',
-    summary: 'A structured study journal for understanding how software systems are designed, scaled, protected and operated.',
-    stack: ['System Design', 'APIs', 'Databases', 'Scalability'],
-    built: ['Client, server, API and database fundamentals.', 'Authentication versus authorisation.', 'Vertical and horizontal scaling, load balancing and auto scaling.', 'Caching and invalidation.', 'Database replication, failover, backup, recovery and sharding.', 'Interview practice notes and conceptual request-flow diagrams.'],
-    status: 'Learning journal',
-    note: 'These are documented concepts and design exercises, not a deployed system. Availability, reliability, rate limiting, queues and case studies remain on the learning roadmap.',
-    repo: 'https://github.com/parakandlabharath/System-Design-Learning'
   }
 ];
 
